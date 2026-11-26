@@ -7916,3 +7916,6 @@ input.maf-locked, textarea.maf-locked{
         grid-template-columns:minmax(0, 1fr);
     }
 }
+#page-utm .utm-appsflyer-btn{
+    margin-left:auto;
+}

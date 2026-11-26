@@ -453,7 +453,7 @@ const UtmMaker = {
         const invalid = [];
 
         if (!dateText.trim()) missing.push("Data");
-        else if (!data) invalid.push("Data inválida — use dd/mm/aaaa");
+        else if (!data) invalid.push("Data inválida, use dd/mm/aaaa");
 
         if (!pais) missing.push("País");
 
@@ -565,17 +565,11 @@ const UtmMaker = {
 
         const words = [...new Set(hits.map(h => h.word))];
 
-        const detail = words.map(w => {
+        const quoted = words.map(w => `"${w}"`).join(", ");
 
-            const hit = hits.find(h => h.word === w);
+        const sugestoes = [...new Set(words.map(w => hits.find(h => h.word === w).padrao))].join(", ");
 
-            const params = [...new Set(hits.filter(h => h.word === w).map(h => h.param))].join(", ");
-
-            return `"${w}" (em ${params}; sugestão: ${hit.padrao})`;
-
-        });
-
-        return `Block list: ${detail.join(" · ")}. Troque o texto — o deep link não é gerado com palavras bloqueadas.`;
+        return `Block list: ${quoted}. Troque o texto, o deep link não é gerado com palavras bloqueadas (sugestão: ${sugestoes}).`;
 
     },
 
@@ -752,25 +746,22 @@ const UtmMaker = {
 
         const elemLabel = self.el("label", {}, ["Elemento ", self.el("span", { class: "maf-required", text: "*" })]);
 
-        const elemField = self.el("div", { class: "utm-field" }, [elemLabel, elemSel, elemOutro, elemHint]);
+        // Os "hints" (valor no link) são calculados, mas não aparecem na
+        // tela (pedido da Rachel).
+        const elemField = self.el("div", { class: "utm-field" }, [elemLabel, elemSel, elemOutro]);
 
         const fmtField = self.el("div", { class: "utm-field" }, [
             self.el("label", {}, ["Formato ", self.el("span", { class: "maf-required", text: "*" })]),
             fmtSel
         ]);
 
-        const contentHint = self.el("p", { class: "utm-hint utm-hint--box" });
-
-        const formatoBox = self.el("div", { class: "utm-formato-box" }, [
-            self.el("div", { class: "utm-formato-title", text: "Formato (utm_content)" }),
-            self.el("div", { class: "utm-formato-grid" }, [elemField, fmtField]),
-            contentHint
-        ]);
+        const contentHint = self.el("p");
 
         const grid = self.el("div", { class: "utm-grid utm-pick-grid" }, [
-            field("Ferramenta", ferrSel, self.el("div", {}, [ferrOutro, ferrHint])),
-            field("Canal de veiculação", canalSel, self.el("div", {}, [canalOutro, canalHint])),
-            formatoBox
+            field("Ferramenta", ferrSel, ferrOutro),
+            field("Canal de veiculação", canalSel, canalOutro),
+            elemField,
+            fmtField
         ]);
 
         container.innerHTML = "";
@@ -1225,7 +1216,7 @@ const UtmMaker = {
 
         const campaignOut = document.getElementById("utmCampaignOut");
 
-        campaignOut.textContent = result.campaign || "—";
+        campaignOut.textContent = result.campaign || "";
 
         campaignOut.classList.toggle("utm-output--empty", !result.campaign);
 
@@ -1242,7 +1233,7 @@ const UtmMaker = {
         }
         else {
 
-            deepOut.textContent = this.problemText(result) || "—";
+            deepOut.textContent = this.problemText(result) || "";
 
             deepOut.classList.add("utm-output--error");
 
@@ -1260,9 +1251,9 @@ const UtmMaker = {
 
         const blockAlert = document.getElementById("utmBlockAlert");
 
-        blockAlert.hidden = !result.blocked.length;
+        blockAlert.hidden = true; // o aviso aparece só no Deep link
 
-        blockAlert.textContent = result.blocked.length ? this.blockedMessage(result.blocked) : "";
+        blockAlert.textContent = "";
 
         document.getElementById("utmTestBtn").disabled = !result.ok;
 
@@ -1401,7 +1392,7 @@ const UtmMaker = {
                     this.el("td", { text: labels.ferr }),
                     this.el("td", { text: labels.canal }),
                     this.el("td", { text: [labels.elem, labels.fmt].filter(Boolean).join(" · ") }),
-                    this.el("td", { class: "utm-mono", text: r.content || "—" }),
+                    this.el("td", { class: "utm-mono", text: r.content || "" }),
                     this.el("td", {}, [del])
                 ]));
 
@@ -1714,7 +1705,7 @@ const UtmMaker = {
                 this.el("td", { text: `URL ${r.groupIndex + 1}` }),
                 this.el("td", { text: r.labels.ferr }),
                 this.el("td", { text: r.labels.canal }),
-                this.el("td", { class: "utm-mono", text: r.campaign && !r.blocked.length ? r.campaign : (r.campaign || "—") }),
+                this.el("td", { class: "utm-mono", text: r.campaign || "" }),
                 this.el("td", { class: "utm-mono" + (r.ok ? "" : " utm-error-text"), text: r.ok ? r.deepLink : problem }),
                 this.el("td", {}, [copyBtn])
             ]));

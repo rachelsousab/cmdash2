@@ -7699,7 +7699,9 @@ input.maf-locked, textarea.maf-locked{
 =========================================================== */
 
 #page-utm{
-    padding:0 40px 24px;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px 24px;
 }
 
 #page-utm .section-header{

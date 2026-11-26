@@ -7692,3 +7692,225 @@ input.maf-locked, textarea.maf-locked{
 .utm-checklist{
     align-items:start;
 }
+
+/* ===========================================================
+   UTM MAKER — versão compacta (mais campos visíveis sem rolar)
+   e margens laterais maiores. Só afeta a aba UTM Maker.
+=========================================================== */
+
+#page-utm{
+    padding:0 40px 24px;
+}
+
+#page-utm .section-header{
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+#page-utm .section-header h2{
+    font-size:1.15rem;
+}
+
+#page-utm .utm-subnav{
+    margin-bottom:12px;
+}
+
+#page-utm .utm-subtab{
+    padding:7px 14px;
+    font-size:.82rem;
+}
+
+#page-utm .goals-section{
+    margin-top:14px;
+    padding:14px 18px;
+    gap:10px;
+    border-radius:12px;
+}
+
+#page-utm .section-title h2{
+    font-size:.95rem;
+}
+
+#page-utm .utm-grid{
+    gap:10px 14px;
+}
+
+#page-utm .utm-grid:not(.utm-pick-grid){
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+}
+
+#page-utm .utm-field{
+    gap:4px;
+}
+
+#page-utm .utm-field label{
+    font-size:.64rem;
+}
+
+#page-utm .utm-field input,
+#page-utm .utm-field select{
+    height:32px;
+    padding:0 10px;
+    font-size:.78rem;
+}
+
+#page-utm .utm-date-btn{
+    width:36px;
+    font-size:.85rem;
+}
+
+#page-utm .utm-date-picker{
+    width:36px !important;
+    height:32px;
+}
+
+#page-utm .utm-hint{
+    font-size:.66rem;
+}
+
+#page-utm .utm-formato-box{
+    padding:8px 10px 10px;
+}
+
+#page-utm .utm-formato-title{
+    font-size:.64rem;
+    margin-bottom:6px;
+}
+
+#page-utm .utm-formato-grid{
+    gap:10px;
+}
+
+#page-utm .utm-output{
+    min-height:36px;
+    padding:8px 12px;
+    font-size:.76rem;
+}
+
+#page-utm .utm-final-head{
+    margin-top:2px;
+    gap:8px;
+}
+
+#page-utm .utm-final-head h3{
+    font-size:.85rem;
+}
+
+#page-utm .data-table-link-btn,
+#page-utm .data-table-csv-btn{
+    padding:5px 10px;
+    font-size:.74rem;
+}
+
+#page-utm .utm-block-alert{
+    margin-bottom:8px;
+    padding:8px 12px;
+    font-size:.76rem;
+}
+
+#page-utm .utm-table{
+    font-size:.74rem;
+}
+
+#page-utm .utm-table th,
+#page-utm .utm-table td{
+    padding:5px 8px;
+}
+
+#page-utm .utm-table th{
+    font-size:.62rem;
+}
+
+#page-utm .page-subtitle{
+    font-size:.8rem;
+    margin:4px 0 0;
+}
+
+#page-utm .utm-group-head{
+    margin-bottom:4px;
+}
+
+#page-utm .utm-group-head h3{
+    font-size:.9rem;
+}
+
+#page-utm .utm-details{
+    margin-top:8px;
+}
+
+#page-utm .utm-details summary{
+    padding:7px 12px;
+    font-size:.78rem;
+}
+
+#page-utm .utm-add-box{
+    padding:2px 12px 12px;
+}
+
+#page-utm .utm-add-ferr{
+    margin-bottom:8px;
+}
+
+#page-utm .utm-checklist{
+    grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+    gap:8px;
+}
+
+#page-utm .utm-check{
+    font-size:.74rem;
+}
+
+#page-utm .utm-check-group{
+    padding:8px;
+}
+
+#page-utm .utm-check-items{
+    gap:2px;
+}
+
+#page-utm .utm-add-actions{
+    margin-top:8px;
+}
+
+#page-utm .utm-batch-add{
+    margin:10px 0 0;
+}
+
+#page-utm .utm-layout{
+    gap:16px;
+}
+
+#page-utm .utm-layout--panel{
+    grid-template-columns:minmax(0, 1fr) 300px;
+}
+
+#page-utm .utm-block-panel{
+    padding:12px;
+    top:140px;
+}
+
+#page-utm .utm-block-panel-head h3{
+    font-size:.85rem;
+}
+
+@media (max-width:1300px){
+    #page-utm .utm-grid:not(.utm-pick-grid){
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width:1100px){
+    #page-utm .utm-layout--panel{
+        grid-template-columns:minmax(0, 1fr);
+    }
+}
+
+@media (max-width:700px){
+    #page-utm{
+        padding:0 12px 16px;
+    }
+
+    #page-utm .utm-grid:not(.utm-pick-grid){
+        grid-template-columns:minmax(0, 1fr);
+    }
+}

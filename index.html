@@ -18,7 +18,7 @@
          mexer em qualquer .js/.css, troque esse valor (ex.: data de
          hoje + letra) em TODOS os <script src="js/..."> e no
          <link href="css/style.css">. -->
-    <link rel="stylesheet" href="css/style.css?v=20261112c">
+    <link rel="stylesheet" href="css/style.css?v=20261126a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -2267,118 +2267,188 @@
         <h2>UTM Maker</h2>
 
         <div class="section-header-actions">
+            <button type="button" id="utmBlockToggle" class="data-table-csv-btn">🚫 Palavras bloqueadas</button>
             <button type="button" id="utmClearBtn" class="data-table-csv-btn">Limpar</button>
         </div>
 
     </div>
 
-    <section class="goals-section">
+    <div class="utm-layout" id="utmLayout">
 
-        <div class="section-title">
-            <h2>1. URL</h2>
-        </div>
+        <div class="utm-main">
 
-        <div class="utm-field">
-            <label for="utmUrl">URL de destino <span class="maf-required">*</span></label>
-            <input type="text" id="utmUrl" placeholder="https://" autocomplete="off" spellcheck="false">
-            <p class="utm-error" id="utmUrlError" style="display:none;">Informe uma URL válida, começando com http:// ou https://</p>
-        </div>
+            <nav class="marketing-subnav utm-subnav">
+                <button type="button" class="utm-subtab active" data-utm-mode="single">Criar</button>
+                <button type="button" class="utm-subtab" data-utm-mode="batch">Criar vários links</button>
+            </nav>
 
-    </section>
+            <!-- Dados da campanha: comuns às duas sub-abas -->
+            <section class="goals-section">
 
-    <section class="goals-section">
-
-        <div class="section-title">
-            <h2>2. UTM Maker</h2>
-        </div>
-
-        <div class="utm-grid">
-
-            <div class="utm-field">
-                <label for="utmFecha">Data <span class="maf-required">*</span></label>
-                <input type="date" id="utmFecha">
-            </div>
-
-            <div class="utm-field">
-                <label for="utmPais">País <span class="maf-required">*</span></label>
-                <select id="utmPais"></select>
-            </div>
-
-            <div class="utm-field">
-                <label for="utmSource">Ferramenta (utm_source) <span class="maf-required">*</span></label>
-                <select id="utmSource"></select>
-            </div>
-
-            <div class="utm-field">
-                <label for="utmMedium">Canal (utm_medium) <span class="maf-required">*</span></label>
-                <select id="utmMedium"></select>
-            </div>
-
-            <div class="utm-field">
-                <label for="utmProveedor">Fornecedor <span class="maf-required">*</span></label>
-                <select id="utmProveedor"></select>
-            </div>
-
-            <div class="utm-field">
-                <label for="utmAccion">Ação <span class="maf-required">*</span></label>
-                <select id="utmAccion"></select>
-            </div>
-
-            <div class="utm-field">
-                <label for="utmDescriptivo">Descritivo (opcional)</label>
-                <div class="utm-prefixed">
-                    <span class="utm-prefix" id="utmDescriptivoPrefix">mkt-</span>
-                    <input type="text" id="utmDescriptivo" autocomplete="off" spellcheck="false">
+                <div class="section-title">
+                    <h2>1. Dados da campanha</h2>
                 </div>
+
+                <div class="utm-grid">
+
+                    <div class="utm-field">
+                        <label for="utmData">Data <span class="maf-required">*</span></label>
+                        <div class="utm-date">
+                            <input type="text" id="utmData" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off">
+                            <button type="button" id="utmDataBtn" class="utm-date-btn" title="Abrir calendário" aria-label="Abrir calendário">📅</button>
+                            <input type="date" id="utmDataPicker" class="utm-date-picker" tabindex="-1" aria-hidden="true">
+                        </div>
+                    </div>
+
+                    <div class="utm-field">
+                        <label for="utmPais">País <span class="maf-required">*</span></label>
+                        <select id="utmPais"></select>
+                    </div>
+
+                    <div class="utm-field">
+                        <label for="utmArea">Área</label>
+                        <input type="text" id="utmArea" readonly tabindex="-1" class="utm-readonly">
+                    </div>
+
+                    <div class="utm-field">
+                        <label for="utmObjetivo">Objetivo <span class="maf-required">*</span></label>
+                        <select id="utmObjetivo"></select>
+                    </div>
+
+                    <div class="utm-field">
+                        <label for="utmDescricao">Descrição <span class="maf-required">*</span></label>
+                        <input type="text" id="utmDescricao" placeholder="sem espaços" autocomplete="off" spellcheck="false">
+                        <p class="utm-hint">Até 18 caracteres, sem espaços. <span id="utmDescricaoCount">0/18</span></p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================== CRIAR ===================== -->
+            <div id="utm-subpage-single" class="utm-subpage active">
+
+                <section class="goals-section">
+
+                    <div class="section-title">
+                        <h2>2. URL base</h2>
+                    </div>
+
+                    <div class="utm-field">
+                        <label for="utmUrl">URL base <span class="maf-required">*</span></label>
+                        <input type="text" id="utmUrl" placeholder="https://www.claromusica.com/…" autocomplete="off" spellcheck="false">
+                        <p class="utm-error" id="utmUrlError" hidden></p>
+                    </div>
+
+                </section>
+
+                <section class="goals-section">
+
+                    <div class="section-title">
+                        <h2>3. Ferramenta, canal e formato</h2>
+                    </div>
+
+                    <div id="utmSinglePick"></div>
+
+                </section>
+
+                <section class="goals-section">
+
+                    <div class="section-title">
+                        <h2>Resultado</h2>
+                    </div>
+
+                    <p class="utm-block-alert" id="utmBlockAlert" hidden></p>
+
+                    <div class="utm-final-head">
+                        <h3>Nome da campanha</h3>
+                        <button type="button" id="utmCopyCampaignBtn" class="data-table-csv-btn" disabled>Copiar nome</button>
+                    </div>
+
+                    <div class="utm-output utm-output--empty" id="utmCampaignOut">—</div>
+
+                    <div class="utm-final-head">
+                        <h3>Deep link</h3>
+                        <button type="button" id="utmTestBtn" class="data-table-link-btn" disabled>Testar</button>
+                        <button type="button" id="utmCopyBtn" class="data-table-csv-btn" disabled>Copiar link</button>
+                    </div>
+
+                    <div class="utm-output utm-output--error" id="utmDeepLinkOut">—</div>
+
+                    <p class="utm-hint utm-params" id="utmParamsOut"></p>
+
+                </section>
+
             </div>
 
-            <div class="utm-field">
-                <label for="utmGenero">Gênero (opcional)</label>
-                <select id="utmGenero"></select>
-            </div>
+            <!-- ================ CRIAR VÁRIOS LINKS ================ -->
+            <div id="utm-subpage-batch" class="utm-subpage">
 
-            <div class="utm-field">
-                <label for="utmFormato">Formato (opcional)</label>
-                <select id="utmFormato"></select>
+                <p class="page-subtitle">
+                    Os dados da campanha acima valem para todos os links. Em cada URL base, adicione as combinações
+                    de ferramenta, canal e formato. Para repetir as mesmas combinações em outro link, use
+                    "Copiar modelo com outra URL".
+                </p>
+
+                <div id="utmGroups"></div>
+
+                <div class="utm-batch-add">
+                    <button type="button" id="utmAddGroupBtn" class="data-table-csv-btn">➕ Nova URL base (vazia)</button>
+                </div>
+
+                <section class="goals-section">
+
+                    <div class="utm-final-head">
+                        <h3>Links gerados</h3>
+                        <button type="button" id="utmBatchCopyAllBtn" class="data-table-link-btn" disabled>📋 Copiar tudo</button>
+                        <button type="button" id="utmBatchXlsBtn" class="data-table-csv-btn" disabled>⬇️ Baixar planilha (.xls)</button>
+                    </div>
+
+                    <p class="utm-hint" id="utmBatchSummary"></p>
+
+                    <div class="utm-table-wrap">
+                        <table class="utm-table">
+                            <thead>
+                                <tr>
+                                    <th>Nº</th>
+                                    <th>URL</th>
+                                    <th>Ferramenta</th>
+                                    <th>Canal</th>
+                                    <th>Nome da campanha</th>
+                                    <th>Deep link</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="utmBatchBody"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
             </div>
 
         </div>
 
-    </section>
+        <!-- Painel lateral: palavras bloqueadas -->
+        <aside class="utm-block-panel" id="utmBlockPanel" hidden>
 
-    <section class="goals-section">
-
-        <div class="section-title">
-            <h2>UTM</h2>
-        </div>
-
-        <div class="utm-result-grid">
-
-            <div class="utm-field">
-                <label>UTM completa</label>
-                <div class="utm-output utm-output--empty" id="utmQueryOut">—</div>
+            <div class="utm-block-panel-head">
+                <h3>🚫 Palavras bloqueadas</h3>
+                <button type="button" id="utmBlockClose" class="utm-icon-btn" aria-label="Fechar">✕</button>
             </div>
 
-            <div class="utm-field">
-                <label>Nome da campanha</label>
-                <div class="utm-output utm-output--empty" id="utmCampaignOut">—</div>
-            </div>
+            <p class="utm-hint">Não podem aparecer nos parâmetros, nem dentro de outras palavras.</p>
 
-        </div>
+            <table class="utm-table">
+                <thead>
+                    <tr><th>Palavra</th><th>Alternativas</th><th>Recomendado</th></tr>
+                </thead>
+                <tbody id="utmBlockListBody"></tbody>
+            </table>
 
-        <div class="utm-final-head">
+        </aside>
 
-            <h3>URL final</h3>
-
-            <button type="button" id="utmTestBtn" class="data-table-link-btn" disabled>Testar</button>
-
-            <button type="button" id="utmCopyBtn" class="data-table-csv-btn" disabled>Copiar link</button>
-
-        </div>
-
-        <div class="utm-output utm-output--empty" id="utmFinalOut">—</div>
-
-    </section>
+    </div>
 
 </div>
 
@@ -2860,73 +2930,73 @@
     <!-- JAVASCRIPT -->
     <!-- ========================================================= -->
 
-    <script src="js/config.js?v=20261112c"></script>
+    <script src="js/config.js?v=20261126a"></script>
 
-    <script src="js/actions-merge.js?v=20261112c"></script>
+    <script src="js/actions-merge.js?v=20261126a"></script>
 
-    <script src="js/data.js?v=20261112c"></script>
+    <script src="js/data.js?v=20261126a"></script>
 
-    <script src="js/metrics.js?v=20261112c"></script>
+    <script src="js/metrics.js?v=20261126a"></script>
 
-    <script src="js/goals.js?v=20261112c"></script>
+    <script src="js/goals.js?v=20261126a"></script>
 
-    <script src="js/social-data.js?v=20261112c"></script>
+    <script src="js/social-data.js?v=20261126a"></script>
 
-    <script src="js/social-metrics.js?v=20261112c"></script>
+    <script src="js/social-metrics.js?v=20261126a"></script>
 
-    <script src="js/social-table.js?v=20261112c"></script>
+    <script src="js/social-table.js?v=20261126a"></script>
 
-    <script src="js/social-form.js?v=20261112c"></script>
+    <script src="js/social-form.js?v=20261126a"></script>
 
-    <script src="js/social-recent-table.js?v=20261112c"></script>
+    <script src="js/social-recent-table.js?v=20261126a"></script>
 
-    <script src="js/social-insights.js?v=20261112c"></script>
+    <script src="js/social-insights.js?v=20261126a"></script>
 
-    <script src="js/social-charts.js?v=20261112c"></script>
+    <script src="js/social-charts.js?v=20261126a"></script>
 
-    <script src="js/social-dashboard.js?v=20261112c"></script>
+    <script src="js/social-dashboard.js?v=20261126a"></script>
 
-    <script src="js/data-table.js?v=20261112c"></script>
+    <script src="js/data-table.js?v=20261126a"></script>
 
-    <script src="js/highlights-data.js?v=20261112c"></script>
+    <script src="js/highlights-data.js?v=20261126a"></script>
 
-    <script src="js/highlights-metrics.js?v=20261112c"></script>
+    <script src="js/highlights-metrics.js?v=20261126a"></script>
 
-    <script src="js/highlights-charts.js?v=20261112c"></script>
+    <script src="js/highlights-charts.js?v=20261126a"></script>
 
-    <script src="js/highlights-dashboard.js?v=20261112c"></script>
+    <script src="js/highlights-dashboard.js?v=20261126a"></script>
 
-    <script src="js/analises-metrics.js?v=20261112c"></script>
+    <script src="js/analises-metrics.js?v=20261126a"></script>
 
-    <script src="js/analises-dashboard.js?v=20261112c"></script>
+    <script src="js/analises-dashboard.js?v=20261126a"></script>
 
-    <script src="js/report-dashboard.js?v=20261112c"></script>
+    <script src="js/report-dashboard.js?v=20261126a"></script>
 
-    <script src="js/report-cover-download.js?v=20261112c"></script>
+    <script src="js/report-cover-download.js?v=20261126a"></script>
 
-    <script src="js/report-recipients-data.js?v=20261112c"></script>
+    <script src="js/report-recipients-data.js?v=20261126a"></script>
 
-    <script src="js/report-send.js?v=20261112c"></script>
+    <script src="js/report-send.js?v=20261126a"></script>
 
-    <script src="js/pivot-data.js?v=20261112c"></script>
+    <script src="js/pivot-data.js?v=20261126a"></script>
 
-    <script src="js/pivot-dashboard.js?v=20261112c"></script>
+    <script src="js/pivot-dashboard.js?v=20261126a"></script>
 
-    <script src="js/artist-data.js?v=20261112c"></script>
+    <script src="js/artist-data.js?v=20261126a"></script>
 
-    <script src="js/artist-dashboard.js?v=20261112c"></script>
+    <script src="js/artist-dashboard.js?v=20261126a"></script>
 
-    <script src="js/utm-maker.js?v=20261112c"></script>
+    <script src="js/utm-maker.js?v=20261126a"></script>
 
-    <script src="js/manual-actions.js?v=20261112c"></script>
+    <script src="js/manual-actions.js?v=20261126a"></script>
 
-    <script src="js/canal500-data.js?v=20261112c"></script>
+    <script src="js/canal500-data.js?v=20261126a"></script>
 
-    <script src="js/canal500-form.js?v=20261112c"></script>
+    <script src="js/canal500-form.js?v=20261126a"></script>
 
-    <script src="js/auth.js?v=20261112c"></script>
+    <script src="js/auth.js?v=20261126a"></script>
 
-    <script src="js/app.js?v=20261112c"></script>
+    <script src="js/app.js?v=20261126a"></script>
 
 </body>
 

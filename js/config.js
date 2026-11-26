@@ -178,77 +178,219 @@ const CONFIG = {
     /* ==========================================
        UTM MAKER (js/utm-maker.js)
        ------------------------------------------
-       LISTAS PROVISÓRIAS — a lista completa de
-       cada campo entra depois. Pra completar, é só
-       editar aqui; nenhum outro código muda.
+       Fonte oficial: planilha "UTM Maker - Mkt
+       2026" (abas "Parâmetros UTMs" e "Block
+       Words"). Pra mudar opções, é só editar aqui;
+       nenhum outro código muda.
 
-       Cada opção pode ser:
-       - um texto simples ("canal 500"): o que vai
-         na UTM é o mesmo texto em minúsculas, sem
-         acento, espaço ou símbolo ("canal500");
-       - { label, value }: quando o que aparece no
-         select é diferente do que vai na UTM (ex.:
-         "Branding" -> "brand", "Brasil" -> "br").
+       Conversão pro link: minúsculas, sem acento,
+       espaços viram "-" ("Red Claro tv" ->
+       "red-claro-tv"). Quando o valor no link é
+       outro, ele está nos mapas "valores*".
     ========================================== */
     UTM: {
 
+        // Área é sempre fixa.
+        area: { label: "Marketing", value: "mkt" },
+
         paises: [
             { label: "Brasil", value: "br" },
-            { label: "Argentina", value: "ar" },
-            { label: "Chile", value: "cl" },
-            { label: "Colômbia", value: "co" },
-            { label: "Costa Rica", value: "cr" },
-            { label: "Equador", value: "ec" },
-            { label: "El Salvador", value: "sv" },
-            { label: "Guatemala", value: "gt" },
-            { label: "Honduras", value: "hn" },
-            { label: "Nicarágua", value: "ni" },
-            { label: "Paraguai", value: "py" },
+            { label: "Colombia", value: "co" },
             { label: "Peru", value: "pe" },
-            { label: "República Dominicana", value: "do" },
-            { label: "Uruguai", value: "uy" }
+            { label: "LatAm", value: "lat" }
         ],
 
-        herramientas: ["clarotv"],
-
-        canales: ["canal 500"],
-
-        proveedores: ["imusica"],
-
-        acciones: [
-            { label: "Branding", value: "brand" }
+        objetivos: [
+            { label: "Captura", value: "cap" },
+            { label: "Engajamento", value: "eng" }
         ],
 
-        generos: [],
-
-        formatos: [],
-
-        // Prefixo fixo do Descritivo: aparece travado na frente do
-        // campo e entra sempre na UTM — a pessoa digita só o que vem
-        // depois dele.
-        prefijoDescriptivo: "mkt-",
-
-        // Trecho do nome da campanha deduzido da URL de destino (o
-        // "playlist" de "...-brand-playlist-..."). A primeira regra
-        // cujo texto aparecer na URL vale; sem regra batendo, o trecho
-        // é omitido.
-        tiposDeUrl: [
-            { contem: "/systemPlaylist/", value: "playlist" }
+        // Menu 2 do Formato.
+        formatos: [
+            { label: "Link", value: "link" },
+            { label: "QR code", value: "qrcode" }
         ],
 
-        // Ordem dos trechos no nome da campanha, separados por "-".
-        ordemCampanha: [
-            "fecha",
-            "pais",
-            "proveedor",
-            "accion",
-            "tipo",
-            "descriptivo",
-            "genero",
-            "formato"
+        descricaoMax: 18,
+
+        // A URL base precisa ser deste domínio (ou subdomínio dele).
+        dominiosPermitidos: ["claromusica.com"],
+
+        // Não podem aparecer nos parâmetros, nem dentro de outras
+        // palavras. (A URL base não é verificada.)
+        blockWords: [
+            { word: "evento", alternativas: "ativacao, acao, encontro, festival, experiencia", padrao: "ativacao" },
+            { word: "token", alternativas: "codigo, chave, identificador, credencial", padrao: "codigo" },
+            { word: "radio", alternativas: "fm, emissora, estacao, sintonia", padrao: "emissora" },
+            { word: "event", alternativas: "ativacao, acao, encontro, experiencia", padrao: "ativacao" },
+            { word: "news", alternativas: "noticias, novidades, boletim, informativo", padrao: "nletter" },
+            { word: "genre", alternativas: "genero, estilo, categoria, ritmo", padrao: "genero" },
+            { word: "artist", alternativas: "cantor, interprete, banda, performer", padrao: "cantor" },
+            { word: "music", alternativas: "faixa, cancao, som, track, audio", padrao: "faixa" }
+        ],
+
+        // Valor no link diferente do nome na tela.
+        valoresFerramenta: {
+            "LinkedIn Claro": "linkedin",
+            "APP Claro música": "app-cm",
+            "APP Claro": "app-claro"
+        },
+
+        valoresCanal: {
+            "TV Corporativa": "corporativa",
+            "Newsletter": "nletter",
+            "Dentro do aplicativo": "in_app"
+        },
+
+        valoresElemento: {
+            "Newsletter": "nletter"
+        },
+
+        // Ferramentas cujo utm_source depende do canal.
+        sourcePorCanal: {
+            "CRM": {
+                "E-mail": "salesforce",
+                "SMS": "intranet",
+                "RCS": "intranet",
+                "SATpush": "intranet"
+            }
+        },
+
+        // [Ferramenta, Canal de veiculação, Elemento, Formato].
+        // Elemento vazio = canal sem elemento (só Link/QR code).
+        combinacoes: [
+            ["Instagram", "Stories", "Imagem", "Link"],
+            ["Instagram", "Stories", "Vídeo", "Link"],
+            ["Instagram", "Feed", "Imagem", "Link"],
+            ["Instagram", "Feed", "Vídeo", "Link"],
+            ["Instagram", "Feed", "Carrossel", "Link"],
+            ["Instagram", "Reels", "Vídeo", "Link"],
+            ["Instagram", "Bio", "", "Link"],
+            ["Instagram", "Linktree", "", "Link"],
+            ["Instagram Claro", "Stories", "Imagem", "Link"],
+            ["Instagram Claro", "Stories", "Vídeo", "Link"],
+            ["Instagram Claro", "Feed", "Imagem", "Link"],
+            ["Instagram Claro", "Feed", "Vídeo", "Link"],
+            ["Instagram Claro", "Feed", "Carrossel", "Link"],
+            ["Instagram Claro", "Reels", "Vídeo", "Link"],
+            ["Instagram Claro", "Bio", "", "Link"],
+            ["Instagram Claro", "Linktree", "", "Link"],
+            ["Facebook", "Stories", "Imagem", "Link"],
+            ["Facebook", "Stories", "Vídeo", "Link"],
+            ["Facebook", "Feed", "Texto", "Link"],
+            ["Facebook", "Feed", "Imagem", "Link"],
+            ["Facebook", "Feed", "Vídeo", "Link"],
+            ["Facebook", "Feed", "Carrossel", "Link"],
+            ["Facebook", "Reels", "Vídeo", "Link"],
+            ["TikTok", "Bio", "", "Link"],
+            ["TikTok", "Linktree", "", "Link"],
+            ["TikTok", "Feed", "Vídeo", "Link"],
+            ["TikTok", "Feed", "Carrossel", "Link"],
+            ["YouTube", "Claro Brasil", "Descrição", "Link"],
+            ["YouTube", "Claro Brasil", "Comentário", "Link"],
+            ["YouTube", "Claro Brasil", "Vídeo", "QR code"],
+            ["YouTube", "Claro Brasil", "Comunidade", "Link"],
+            ["LinkedIn Claro", "Feed", "Texto", "Link"],
+            ["LinkedIn Claro", "Feed", "Imagem", "Link"],
+            ["LinkedIn Claro", "Feed", "Vídeo", "Link"],
+            ["LinkedIn Claro", "Feed", "Carrossel", "Link"],
+            ["LinkedIn Claro", "Artigo", "Texto", "Link"],
+            ["LinkedIn Claro", "Newsletter", "Texto", "Link"],
+            ["LinkedIn Claro", "Perfil", "", "Link"],
+            ["Bora", "Feed", "Texto", "Link"],
+            ["Bora", "Feed", "Imagem", "Link"],
+            ["Bora", "Feed", "Vídeo", "Link"],
+            ["Bora", "Feed", "Carrossel", "Link"],
+            ["Bora", "Artigo", "Texto", "Link"],
+            ["Bora", "Newsletter", "Texto", "Link"],
+            ["Bora", "Perfil", "", "Link"],
+            ["TV", "Canal 500", "Vídeo", "QR code"],
+            ["TV", "Canal 500", "Imagem", "QR code"],
+            ["TV", "Red Claro tv", "Vídeo", "QR code"],
+            ["TV", "Red Claro tv", "Imagem", "QR code"],
+            ["TV", "TV Corporativa", "Vídeo", "QR code"],
+            ["TV", "TV Corporativa", "Imagem", "QR code"],
+            ["OOH", "Estação Morumbi", "MUB Vertical", "QR code"],
+            ["OOH", "Estação Morumbi", "MUB Premium", "QR code"],
+            ["OOH", "Estação Morumbi", "Lounge TV", "QR code"],
+            ["OOH", "Abrigo Amigo", "", "QR code"],
+            ["OOH", "Teatro Claro", "Telão", "QR code"],
+            ["OOH", "Teatro Claro", "Poster", "QR code"],
+            ["OOH", "Teatro Claro", "Indoor Foyer", "QR code"],
+            ["OOH", "Teatro Claro", "Pipoca", "QR code"],
+            ["OOH", "Cinema Claro", "Telão", "QR code"],
+            ["OOH", "Cinema Claro", "Poster", "QR code"],
+            ["OOH", "Cinema Claro", "Pipoca", "QR code"],
+            ["OOH", "Cinema Claro", "Copo", "QR code"],
+            ["OOH", "Cinema Claro", "Totem", "QR code"],
+            ["OOH", "Cinema Claro", "Bancada Pipoca", "QR code"],
+            ["OOH", "Ativação", "Boné", "QR code"],
+            ["OOH", "Ativação", "Camiseta", "QR code"],
+            ["OOH", "Ativação", "Caneca", "QR code"],
+            ["OOH", "Ativação", "Copo", "QR code"],
+            ["OOH", "Ativação", "Ecobag", "QR code"],
+            ["OOH", "Ativação", "Pulseira", "QR code"],
+            ["OOH", "Ativação", "Crachá", "QR code"],
+            ["OOH", "Ativação", "Cordão", "QR code"],
+            ["OOH", "Ativação", "Adesivo", "QR code"],
+            ["OOH", "Ativação", "Flyer", "QR code"],
+            ["OOH", "Ativação", "Totem", "QR code"],
+            ["OOH", "Ativação", "Totem Interativo", "QR code"],
+            ["OOH", "Ativação", "Totem Interativo", "Link"],
+            ["OOH", "Ativação", "Tablet", "QR code"],
+            ["OOH", "Ativação", "Tablet", "Link"],
+            ["OOH", "Ativação", "Backdrop", "QR code"],
+            ["OOH", "Ativação", "Banner", "QR code"],
+            ["OOH", "Ativação", "Stand", "QR code"],
+            ["OOH", "Ativação", "Pirulito", "QR code"],
+            ["OOH", "Ativação", "Telão-vídeo", "QR code"],
+            ["OOH", "Ativação", "Telão-imagem", "QR code"],
+            ["OOH", "Ativação", "Brinde", "QR code"],
+            ["CRM", "E-mail", "Newsletter", "Link"],
+            ["CRM", "E-mail", "Header", "Link"],
+            ["CRM", "E-mail", "Footer", "Link"],
+            ["CRM", "E-mail", "Banner", "Link"],
+            ["CRM", "E-mail", "Banner-gif", "Link"],
+            ["CRM", "E-mail", "Texto", "Link"],
+            ["CRM", "E-mail", "Imagem", "Link"],
+            ["CRM", "E-mail", "Botão", "Link"],
+            ["CRM", "E-mail", "Assinatura", "Link"],
+            ["CRM", "SMS", "Texto", "Link"],
+            ["CRM", "SMS", "Texto-Emoji", "Link"],
+            ["CRM", "RCS", "Texto", "Link"],
+            ["CRM", "RCS", "Texto-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Link-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Imagem", "Link"],
+            ["CRM", "RCS", "Texto-Imagem-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Imagem-Link-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Emoji-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Emoji-Link-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Vídeo-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Vídeo-Link-Botão", "Link"],
+            ["CRM", "RCS", "Texto-Carrossel-Link-Botão", "Link"],
+            ["CRM", "SATpush", "Texto-Botão", "Link"],
+            ["CRM", "SATpush", "Texto", "Link"],
+            ["APP Claro música", "Push", "Texto", "Link"],
+            ["APP Claro música", "Push", "Texto-Imagem", "Link"],
+            ["APP Claro música", "Push", "Texto-Emoji", "Link"],
+            ["APP Claro música", "Push", "Texto-Imagem-Botão", "Link"],
+            ["APP Claro música", "Push", "Texto-Emoji-Botão", "Link"],
+            ["APP Claro", "Push", "Texto", "Link"],
+            ["APP Claro", "Push", "Texto-imagem", "Link"],
+            ["APP Claro", "Push", "Texto-imagem-botão", "Link"],
+            ["APP Claro", "Dentro do aplicativo", "Banner", "Link"],
+            ["APP Claro", "Dentro do aplicativo", "Pop-up", "Link"],
+            ["APP Claro", "Dentro do aplicativo", "Card", "Link"],
+            ["APP Claro", "Dentro do aplicativo", "Carrossel", "Link"],
+            ["APP Claro música", "Dentro do aplicativo", "Banner", "Link"],
+            ["APP Claro música", "Dentro do aplicativo", "Banner-ad", "Link"],
+            ["APP Claro música", "Dentro do aplicativo", "Audio-ad", "Link"],
+            ["APP Claro música", "Dentro do aplicativo", "Audio-banner", "Link"],
+            ["APP Claro música", "Dentro do aplicativo", "Video-ad", "Link"]
         ]
 
     },
+
 
     /* ==========================================
        AUTENTICAÇÃO
